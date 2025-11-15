@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦门图书管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --text-color: #212529;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+        }
+
+        /* 欢迎横幅 */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* 卡片样式 */
+        .auth-card, .card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .auth-card:hover, .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid var(--medium-gray);
+            padding: 1.5rem;
+        }
+
+        /* 导航标签页 */
+        .nav-pills .nav-link {
+            color: var(--dark-gray);
+            border-radius: 8px;
+            margin: 0 2px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            border-color: var(--warning-color);
+            color: var(--text-color);
+        }
+
+        .btn-outline-primary {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* 表单样式 */
+        .form-control {
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.15);
+        }
+
+        .form-control-lg {
+            padding: 1rem 1.25rem;
+        }
+
+        /* 表格样式 */
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table th {
+            background-color: var(--medium-gray);
+            border-top: 1px solid var(--medium-gray);
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .table td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        /* 统计卡片 */
+        .stat-card {
+            border-radius: 12px;
+            transition: transform 0.3s;
+            overflow: hidden;
+            border: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 图书卡片 */
+        .book-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            border: none;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .book-cover {
+            height: 220px;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+        }
+
+        .book-cover img {
+            max-height: 100%;
+            width: auto;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 4rem;
+            padding: 2rem 0;
+        }
+
+        /* 模态框 */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        /* 状态标签 */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-borrowed {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-overdue {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* 搜索框 */
+        .search-box {
+            position: relative;
+            max-width: 350px;
+        }
+
+        .search-box .form-control {
+            padding-left: 45px;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            font-size: 1.1rem;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .welcome-banner {
+                padding: 2rem 1rem;
+            }
+
+            .display-5 {
+                font-size: 2rem;
+            }
+
+            .btn-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .btn-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-book-open me-2"></i>
+            <strong>麦门图书管理系统</strong>
+        </a>
+        <div class="navbar-nav ms-auto">
+            <span class="nav-link" id="current-time"></span>
+            <a class="nav-link" href="#" onclick="showLogin()">
+                <i class="fas fa-user-graduate me-1"></i>学生登录
+            </a>
+            <a class="nav-link" href="#" onclick="showAdminLogin()">
+                <i class="fas fa-user-shield me-1"></i>管理员登录
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- 主内容区 -->
+<div class="container mt-4">
+    <!-- 欢迎横幅 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="welcome-banner text-center">
+                <h1 class="display-5 fw-bold">欢迎来到麦门图书管理系统</h1>
+                <p class="lead">发现知识，分享智慧</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 登录/注册区域 -->
+    <div id="auth-section" class="row justify-content-center fade-in">
+        <div class="col-md-6 col-lg-5">
+            <div class="auth-card card">
+                <div class="card-header">
+                    <ul class="nav nav-pills nav-justified">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="showLogin()">
+                                <i class="fas fa-sign-in-alt me-2"></i>学生登录
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showRegister()">
+                                <i class="fas fa-user-plus me-2"></i>学生注册
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showAdminLogin()">
+                                <i class="fas fa-key me-2"></i>管理员登录
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <!-- 学生登录 -->
+                    <div id="login-form">
+                        <h4 class="text-center mb-4">学生登录</h4>
+                        <form onsubmit="login(event)">
+                            <div class="mb-3">
+                                <label class="form-label">学号</label>
+                                <input type="text" class="form-control form-control-lg" id="login-username" placeholder="请输入学号" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">密码</label>
+                                <input type="password" class="form-control form-control-lg" id="login-password" placeholder="请输入密码" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-paper-plane me-2"></i>登录系统
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 学生注册 -->
+                    <div id="register-form" style="display: none;">
+                        <h4 class="text-center mb-4">注册账号</h4>
+                        <form onsubmit="register(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">学号</label>
+                                    <input type="text" class="form-control" id="reg-username" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">密码</label>
+                                    <input type="password" class="form-control" id="reg-password" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">手机号</label>
+                                <input type="tel" class="form-control" id="reg-phone" placeholder="方便联系">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">地址</label>
+                                <input type="text" class="form-control" id="reg-address" placeholder="取书地址">
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-user-check me-2"></i>立即注册
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 管理员登录 -->
+                    <div id="admin-login-form" style="display: none;">
+                        <h4 class="text-center mb-4">管理员登录</h4>
+                        <form onsubmit="adminLogin(event)">
+                            <div class="mb-3">
+                                <label class="form-label">管理员账号</label>
+                                <input type="text" class="form-control form-control-lg" id="admin-username" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">密码</label>
+                                <input type="password" class="form-control form-control-lg" id="admin-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-warning btn-lg w-100">
+                                <i class="fas fa-shield-alt me-2"></i>管理员登录
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <small class="text-muted">遇到问题？联系技术支持</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学生功能区域 -->
+    <div id="student-section" style="display: none;">
+        <!-- 学生头部 -->
+        <div class="student-header mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="mb-1">欢迎回来，<span id="student-name" class="text-primary"></span>！</h2>
+                    <p class="text-muted">今天也要努力学习哦</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" onclick="showBookList()">
+                            <i class="fas fa-book me-1"></i>图书浏览
+                        </button>
+                        <button class="btn btn-outline-info" onclick="showBorrowHistory()">
+                            <i class="fas fa-history me-1"></i>我的借阅
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>退出登录
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图书列表 -->
+        <div id="book-list">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>图书目录</h3>
+                        <div class="search-box">
+                            <input type="text" class="form-control" id="search-input" placeholder="搜索图书或作者..." onkeyup="searchBooks()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="books-container">
+                <!-- 图书卡片将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 借阅历史 -->
+        <div id="borrow-history" style="display: none;">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">我的借阅记录</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>借阅编号</th>
+                                <th>图书名称</th>
+                                <th>借阅时间</th>
+                                <th>状态</th>
+                            </tr>
+                            </thead>
+                            <tbody id="borrow-history-body">
+                            <!-- 借阅记录将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理员功能区域 -->
+    <div id="admin-section" style="display: none;">
+        <!-- 管理员头部 -->
+        <div class="admin-header mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="mb-1">管理员控制台</h2>
+                    <p class="text-muted">管理系统，服务师生</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-outline-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-1"></i>退出系统
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 管理员导航 -->
+        <div class="admin-nav mb-4">
+            <div class="nav nav-pills nav-fill">
+                <a class="nav-link active" href="#" onclick="showAdminBooks()">
+                    <i class="fas fa-book me-2"></i>图书管理
+                </a>
+                <a class="nav-link" href="#" onclick="showAllBorrows()">
+                    <i class="fas fa-list-alt me-2"></i>借阅管理
+                </a>
+                <a class="nav-link" href="#" onclick="showStatistics()">
+                    <i class="fas fa-chart-bar me-2"></i>数据统计
+                </a>
+            </div>
+        </div>
+
+        <!-- 图书管理 -->
+        <div id="admin-books">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">图书管理</h4>
+                    <button class="btn btn-success" onclick="showAddBookForm()">
+                        <i class="fas fa-plus me-1"></i>添加新书
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>书名</th>
+                                <th>作者</th>
+                                <th>ISBN</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody id="admin-books-body">
+                            <!-- 图书管理列表将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 借阅管理 -->
+        <div id="all-borrows" style="display: none;">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h4 class="mb-0">借阅管理</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>借阅编号</th>
+                                <th>学生</th>
+                                <th>图书</th>
+                                <th>借阅时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                            </thead>
+                            <tbody id="all-borrows-body">
+                            <!-- 所有借阅记录将通过JS动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据统计 -->
+        <div id="statistics" style="display: none;">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-book fa-3x mb-3"></i>
+                            <h3 id="total-books">0</h3>
+                            <p>总图书数量</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card card bg-success text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users fa-3x mb-3"></i>
+                            <h3 id="total-users">0</h3>
+                            <p>注册用户</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card card bg-warning text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-exchange-alt fa-3x mb-3"></i>
+                            <h3 id="active-borrows">0</h3>
+                            <p>活跃借阅</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card card bg-info text-white">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-line fa-3x mb-3"></i>
+                            <h3 id="available-books">0</h3>
+                            <p>可借图书</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 添加图书模态框 -->
+<div class="modal fade" id="addBookModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">添加新书</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-book-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">书名 *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">作者 *</label>
+                            <input type="text" class="form-control" name="author" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">ISBN号 *</label>
+                            <input type="text" class="form-control" name="isbn" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">出版社</label>
+                            <input type="text" class="form-control" name="publisher">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea class="form-control" name="description" rows="3" placeholder="简单描述一下这本书"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">出版年份</label>
+                            <input type="number" class="form-control" name="publicationYear" min="1900" max="2030">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">封面图片URL</label>
+                            <input type="url" class="form-control" name="image" placeholder="可选">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>取消
+                </button>
+                <button type="button" class="btn btn-primary" onclick="addBook()">
+                    <i class="fas fa-save me-1"></i>添加图书
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer mt-5">
+    <div class="container text-center">
+        <p class="mb-2">麦门图书管理系统 - 让知识触手可及</p>
+        <p class="small">
+            Made with ❤️ by 黑麦 |
+            <span id="footer-emoji">今天你读书了吗？</span>
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 模拟数据
+    let users = [
+        { username: 'student1', password: '123456', phone: '13800138000', address: '宿舍A101' },
+        { username: 'student2', password: '123456', phone: '13900139000', address: '宿舍B202' }
+    ];
+
+    let books = [
+        { id: 1, name: 'JavaScript高级程序设计', author: 'Nicholas C. Zakas', isbn: '9787115275790',
+          publisher: '人民邮电出版社', description: '前端开发经典教材', publicationYear: 2020,
+          image: '', status: 'available' },
+        { id: 2, name: '深入理解计算机系统', author: 'Randal E. Bryant', isbn: '9787111544937',
+          publisher: '机械工业出版社', description: '计算机科学经典教材', publicationYear: 2016,
+          image: '', status: 'available' },
+        { id: 3, name: '算法导论', author: 'Thomas H. Cormen', isbn: '9787111407010',
+          publisher: '机械工业出版社', description: '算法学习必备', publicationYear: 2012,
+          image: '', status: 'borrowed' }
+    ];
+
+    let borrows = [
+        { id: 1, studentId: 'student1', bookId: 3, bookName: '算法导论', borrowDate: '2023-10-15', status: 'borrowed' }
+    ];
+
+    let admin = { username: 'admin', password: 'admin123' };
+
+    let currentUser = null;
+    let currentAdmin = null;
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+        updateTime();
+        setInterval(updateTime, 1000);
+    });
+
+    // 更新时间
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('current-time').textContent =
+            `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    // 显示登录表单
+    function showLogin() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('register-form').style.display = 'none';
+        document.getElementById('admin-login-form').style.display = 'none';
+
+        // 更新导航状态
+        updateAuthNav('login');
+    }
+
+    // 显示注册表单
+    function showRegister() {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-form').style.display = 'block';
+        document.getElementById('admin-login-form').style.display = 'none';
+
+        // 更新导航状态
+        updateAuthNav('register');
+    }
+
+    // 显示管理员登录表单
+    function showAdminLogin() {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-form').style.display = 'none';
+        document.getElementById('admin-login-form').style.display = 'block';
+
+        // 更新导航状态
+        updateAuthNav('admin');
+    }
+
+    // 更新认证导航状态
+    function updateAuthNav(activeTab) {
+        const navLinks = document.querySelectorAll('.nav-pills .nav-link');
+        navLinks.forEach(link => link.classList.remove('active'));
+
+        if (activeTab === 'login') {
+            navLinks[0].classList.add('active');
+        } else if (activeTab === 'register') {
+            navLinks[1].classList.add('active');
+        } else if (activeTab === 'admin') {
+            navLinks[2].classList.add('active');
+        }
+    }
+
+    // 学生登录
+    function login(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('login-username').value;
+        const password = document.getElementById('login-password').value;
+
+        const user = users.find(u => u.username === username && u.password === password);
+
+        if (user) {
+            currentUser = user;
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('student-section').style.display = 'block';
+            document.getElementById('student-name').textContent = username;
+
+            // 加载学生数据
+            loadStudentBooks();
+            loadBorrowHistory();
+
+            // 显示图书列表
+            showBookList();
+        } else {
+            alert('学号或密码错误！');
+        }
+    }
+
+    // 学生注册
+    function register(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('reg-username').value;
+        const password = document.getElementById('reg-password').value;
+        const phone = document.getElementById('reg-phone').value;
+        const address = document.getElementById('reg-address').value;
+
+        // 检查用户是否已存在
+        if (users.find(u => u.username === username)) {
+            alert('该学号已注册！');
+            return;
+        }
+
+        // 添加新用户
+        users.push({ username, password, phone, address });
+
+        alert('注册成功！请登录。');
+        showLogin();
+
+        // 清空表单
+        document.getElementById('reg-username').value = '';
+        document.getElementById('reg-password').value = '';
+        document.getElementById('reg-phone').value = '';
+        document.getElementById('reg-address').value = '';
+    }
+
+    // 管理员登录
+    function adminLogin(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('admin-username').value;
+        const password = document.getElementById('admin-password').value;
+
+        if (username === admin.username && password === admin.password) {
+            currentAdmin = admin;
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('admin-section').style.display = 'block';
+
+            // 加载管理员数据
+            loadAdminBooks();
+            loadAllBorrows();
+            loadStatistics();
+
+            // 显示图书管理
+            showAdminBooks();
+        } else {
+            alert('管理员账号或密码错误！');
+        }
+    }
+
+    // 退出登录
+    function logout() {
+        currentUser = null;
+        currentAdmin = null;
+
+        document.getElementById('auth-section').style.display = 'block';
+        document.getElementById('student-section').style.display = 'none';
+        document.getElementById('admin-section').style.display = 'none';
+
+        // 重置表单
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+        document.getElementById('admin-username').value = '';
+        document.getElementById('admin-password').value = '';
+
+        // 显示登录表单
+        showLogin();
+    }
+
+    // 加载学生图书列表
+    function loadStudentBooks() {
+        const container = document.getElementById('books-container');
+        container.innerHTML = '';
+
+        books.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'col-xl-3 col-lg-4 col-md-6 mb-4';
+
+            const statusClass = book.status === 'available' ? 'status-available' :
+                              book.status === 'borrowed' ? 'status-borrowed' : 'status-overdue';
+
+            const statusText = book.status === 'available' ? '可借阅' :
+                             book.status === 'borrowed' ? '已借出' : '逾期';
+
+            bookCard.innerHTML = `
+                <div class="book-card card h-100">
+                    <div class="book-cover">
+                        <i class="fas fa-book fa-3x"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${book.name}</h5>
+                        <p class="card-text text-muted">${book.author}</p>
+                        <p class="card-text small">${book.description}</p>
+                        <div class="mt-auto">
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                            <button class="btn btn-primary btn-sm mt-2 w-100"
+                                onclick="borrowBook(${book.id})"
+                                ${book.status !== 'available' ? 'disabled' : ''}>
+                                ${book.status === 'available' ? '立即借阅' : '不可借'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(bookCard);
+        });
+    }
+
+    // 借阅图书
+    function borrowBook(bookId) {
+        const book = books.find(b => b.id === bookId);
+        if (!book) return;
+
+        if (book.status !== 'available') {
+            alert('该书当前不可借阅！');
+            return;
+        }
+
+        if (confirm(`确定要借阅《${book.name}》吗？`)) {
+            book.status = 'borrowed';
+
+            // 添加借阅记录
+            const newBorrow = {
+                id: borrows.length + 1,
+                studentId: currentUser.username,
+                bookId: bookId,
+                bookName: book.name,
+                borrowDate: new Date().toISOString().split('T')[0],
+                status: 'borrowed'
+            };
+            borrows.push(newBorrow);
+
+            alert(`成功借阅《${book.name}》！`);
+            loadStudentBooks();
+            loadBorrowHistory();
+        }
+    }
+
+    // 加载借阅历史
+    function loadBorrowHistory() {
+        const tbody = document.getElementById('borrow-history-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+
+        const userBorrows = borrows.filter(b => b.studentId === currentUser.username);
+
+        if (userBorrows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center">暂无借阅记录</td></tr>';
+            return;
+        }
+
+        userBorrows.forEach(borrow => {
+            const statusClass = borrow.status === 'borrowed' ? 'status-borrowed' :
+                              borrow.status === 'returned' ? 'status-available' : 'status-overdue';
+
+            const statusText = borrow.status === 'borrowed' ? '借阅中' :
+                             borrow.status === 'returned' ? '已归还' : '逾期';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${borrow.id}</td>
+                <td>${borrow.bookName}</td>
+                <td>${borrow.borrowDate}</td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // 显示图书列表
+    function showBookList() {
+        document.getElementById('book-list').style.display = 'block';
+        document.getElementById('borrow-history').style.display = 'none';
+    }
+
+    // 显示借阅历史
+    function showBorrowHistory() {
+        document.getElementById('book-list').style.display = 'none';
+        document.getElementById('borrow-history').style.display = 'block';
+    }
+
+    // 搜索图书
+    function searchBooks() {
+        const searchTerm = document.getElementById('search-input').value.toLowerCase();
+        const container = document.getElementById('books-container');
+
+        if (!searchTerm) {
+            loadStudentBooks();
+            return;
+        }
+
+        const filteredBooks = books.filter(book =>
+            book.name.toLowerCase().includes(searchTerm) ||
+            book.author.toLowerCase().includes(searchTerm)
+        );
+
+        container.innerHTML = '';
+
+        if (filteredBooks.length === 0) {
+            container.innerHTML = '<div class="col-12 text-center py-5"><p>未找到相关图书</p></div>';
+            return;
+        }
+
+        filteredBooks.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'col-xl-3 col-lg-4 col-md-6 mb-4';
+
+            const statusClass = book.status === 'available' ? 'status-available' :
+                              book.status === 'borrowed' ? 'status-borrowed' : 'status-overdue';
+
+            const statusText = book.status === 'available' ? '可借阅' :
+                             book.status === 'borrowed' ? '已借出' : '逾期';
+
+            bookCard.innerHTML = `
+                <div class="book-card card h-100">
+                    <div class="book-cover">
+                        <i class="fas fa-book fa-3x"></i>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${book.name}</h5>
+                        <p class="card-text text-muted">${book.author}</p>
+                        <p class="card-text small">${book.description}</p>
+                        <div class="mt-auto">
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                            <button class="btn btn-primary btn-sm mt-2 w-100"
+                                onclick="borrowBook(${book.id})"
+                                ${book.status !== 'available' ? 'disabled' : ''}>
+                                ${book.status === 'available' ? '立即借阅' : '不可借'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(bookCard);
+        });
+    }
+
+    // 管理员功能
+    function loadAdminBooks() {
+        const tbody = document.getElementById('admin-books-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+
+        books.forEach(book => {
+            const statusClass = book.status === 'available' ? 'status-available' :
+                              book.status === 'borrowed' ? 'status-borrowed' : 'status-overdue';
+
+            const statusText = book.status === 'available' ? '可借阅' :
+                             book.status === 'borrowed' ? '已借出' : '逾期';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${book.id}</td>
+                <td>${book.name}</td>
+                <td>${book.author}</td>
+                <td>${book.isbn}</td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                <td>
+                    <button class="btn btn-warning btn-sm" onclick="editBook(${book.id})">编辑</button>
+                    <button class="btn btn-danger btn-sm ms-1" onclick="deleteBook(${book.id})">删除</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // 显示添加图书表单
+    function showAddBookForm() {
+        const modal = new bootstrap.Modal(document.getElementById('addBookModal'));
+        modal.show();
+    }
+
+    // 添加图书
+    function addBook() {
+        const form = document.getElementById('add-book-form');
+        const formData = new FormData(form);
+
+        const newBook = {
+            id: books.length + 1,
+            name: formData.get('name'),
+            author: formData.get('author'),
+            isbn: formData.get('isbn'),
+            publisher: formData.get('publisher'),
+            description: formData.get('description'),
+            publicationYear: formData.get('publicationYear'),
+            image: formData.get('image'),
+            status: 'available'
+        };
+
+        books.push(newBook);
+
+        // 关闭模态框
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addBookModal'));
+        modal.hide();
+
+        // 重置表单
+        form.reset();
+
+        // 重新加载图书列表
+        loadAdminBooks();
+
+        alert('图书添加成功！');
+    }
+
+    // 显示图书管理
+    function showAdminBooks() {
+        document.getElementById('admin-books').style.display = 'block';
+        document.getElementById('all-borrows').style.display = 'none';
+        document.getElementById('statistics').style.display = 'none';
+
+        // 更新导航状态
+        updateAdminNav('books');
+    }
+
+    // 显示所有借阅
+    function showAllBorrows() {
+        document.getElementById('admin-books').style.display = 'none';
+        document.getElementById('all-borrows').style.display = 'block';
+        document.getElementById('statistics').style.display = 'none';
+
+        // 更新导航状态
+        updateAdminNav('borrows');
+
+        loadAllBorrows();
+    }
+
+    // 显示统计
+    function showStatistics() {
+        document.getElementById('admin-books').style.display = 'none';
+        document.getElementById('all-borrows').style.display = 'none';
+        document.getElementById('statistics').style.display = 'block';
+
+        // 更新导航状态
+        updateAdminNav('statistics');
+
+        loadStatistics();
+    }
+
+    // 更新管理员导航状态
+    function updateAdminNav(activeTab) {
+        const navLinks = document.querySelectorAll('.admin-nav .nav-link');
+        navLinks.forEach(link => link.classList.remove('active'));
+
+        if (activeTab === 'books') {
+            navLinks[0].classList.add('active');
+        } else if (activeTab === 'borrows') {
+            navLinks[1].classList.add('active');
+        } else if (activeTab === 'statistics') {
+            navLinks[2].classList.add('active');
+        }
+    }
+
+    // 加载所有借阅记录
+    function loadAllBorrows() {
+        const tbody = document.getElementById('all-borrows-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+
+        if (borrows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center">暂无借阅记录</td></tr>';
+            return;
+        }
+
+        borrows.forEach(borrow => {
+            const statusClass = borrow.status === 'borrowed' ? 'status-borrowed' :
+                              borrow.status === 'returned' ? 'status-available' : 'status-overdue';
+
+            const statusText = borrow.status === 'borrowed' ? '借阅中' :
+                             borrow.status === 'returned' ? '已归还' : '逾期';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${borrow.id}</td>
+                <td>${borrow.studentId}</td>
+                <td>${borrow.bookName}</td>
+                <td>${borrow.borrowDate}</td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                <td>
+                    <button class="btn btn-success btn-sm" onclick="returnBook(${borrow.id})">归还</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // 归还图书
+    function returnBook(borrowId) {
+        const borrow = borrows.find(b => b.id === borrowId);
+        if (!borrow) return;
+
+        const book = books.find(b => b.id === borrow.bookId);
+        if (book) {
+            book.status = 'available';
+        }
+
+        borrow.status = 'returned';
+
+        loadAllBorrows();
+        loadAdminBooks();
+
+        alert('图书归还成功！');
+    }
+
+    // 加载统计数据
+    function loadStatistics() {
+        document.getElementById('total-books').textContent = books.length;
+        document.getElementById('total-users').textContent = users.length;
+        document.getElementById('active-borrows').textContent = borrows.filter(b => b.status === 'borrowed').length;
+        document.getElementById('available-books').textContent = books.filter(b => b.status === 'available').length;
+    }
+
+    // 编辑图书（简化版）
+    function editBook(bookId) {
+        alert('编辑功能开发中...');
+    }
+
+    // 删除图书
+    function deleteBook(bookId) {
+        if (confirm('确定要删除这本书吗？')) {
+            books = books.filter(b => b.id !== bookId);
+            loadAdminBooks();
+            alert('图书删除成功！');
+        }
+    }
+</script>
+</body>
+</html>
